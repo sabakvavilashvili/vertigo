@@ -3,20 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { navigation, t } from "@/content";
+import { t } from "@/content";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { useLanguage } from "@/components/providers/LanguageProvider";
-
-const nav = [
-  { id: "home", label: navigation.home },
-  { id: "services", label: navigation.services },
-  { id: "about", label: navigation.about },
-  { id: "projects", label: navigation.projects },
-  { id: "contact", label: navigation.contact }
-];
+import { useContent } from "@/components/providers/ContentProvider";
 
 function LanguageSwitch() {
   const { lang, setLang } = useLanguage();
+  const { copy: { navigation } } = useContent();
 
   return (
     <div className="lang-switch" role="group" aria-label={t(lang, navigation.languageLabel)}>
@@ -27,6 +21,14 @@ function LanguageSwitch() {
 }
 
 export function Header() {
+  const { copy: { navigation, site } } = useContent();
+  const nav = [
+    { id: "home", label: navigation.home },
+    { id: "services", label: navigation.services },
+    { id: "about", label: navigation.about },
+    { id: "projects", label: navigation.projects },
+    { id: "contact", label: navigation.contact }
+  ];
   const pathname = usePathname();
   const { lang } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -41,9 +43,9 @@ export function Header() {
     const updateActiveSection = () => {
       const marker = window.innerHeight * 0.3;
       let current: string = "home";
-      for (const item of nav) {
-        const section = document.getElementById(item.id);
-        if (section && section.getBoundingClientRect().top <= marker) current = item.id;
+      for (const id of ["home", "services", "about", "projects", "contact"]) {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= marker) current = id;
       }
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
         current = "contact";
@@ -62,7 +64,7 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <Link href="/#home" className="wordmark" aria-label="VERTIGO home" onClick={() => setMenuOpen(false)}>
+        <Link href="/#home" className="wordmark" aria-label={`${site.brand} home`} onClick={() => setMenuOpen(false)}>
           <BrandMark />
         </Link>
         <nav className="site-nav" aria-label="Primary navigation">

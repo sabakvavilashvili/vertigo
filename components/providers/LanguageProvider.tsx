@@ -1,7 +1,9 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { site, type Lang } from "@/content";
+import { usePathname } from "next/navigation";
+import type { Lang } from "@/content";
+import { useContent } from "./ContentProvider";
 
 type LanguageContextValue = {
   lang: Lang;
@@ -12,6 +14,8 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>("ka");
+  const { copy: { site } } = useContent();
+  const pathname = usePathname();
 
   useEffect(() => {
     const saved = localStorage.getItem("vertigo-lang");
@@ -22,8 +26,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = site.title[lang];
-  }, [lang]);
+    if (pathname !== "/admin" && !pathname.startsWith("/admin/")) document.title = site.title[lang];
+  }, [lang, pathname, site.title]);
 
   const value = useMemo(
     () => ({

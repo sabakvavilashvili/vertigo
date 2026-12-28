@@ -3,9 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { heroSection, t, type Lang } from "@/content";
+import { t, type Lang } from "@/content";
+import { useContent } from "@/components/providers/ContentProvider";
 
 export function HeroSlideshow({ lang }: { lang: Lang }) {
+  const { copy: { hero: heroSection } } = useContent();
   const [activeIndex, setActiveIndex] = useState(0);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -17,7 +19,7 @@ export function HeroSlideshow({ lang }: { lang: Lang }) {
     }, 6500);
 
     return () => window.clearInterval(intervalId);
-  }, []);
+  }, [heroSection.slides.length]);
 
   return (
     <section

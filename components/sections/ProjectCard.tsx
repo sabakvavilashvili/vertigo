@@ -2,11 +2,13 @@
 
 import { useCallback, useState } from "react";
 import type { Project } from "@/content";
-import { projectsSection, t } from "@/content";
+import { t } from "@/content";
+import { useContent } from "@/components/providers/ContentProvider";
 import { DetailModal } from "@/components/ui/DetailModal";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
 export function ProjectCard({ project }: { project: Project }) {
+  const { projects: projectsSection } = useContent();
   const { lang } = useLanguage();
   const [open, setOpen] = useState(false);
   const closeModal = useCallback(() => setOpen(false), []);
