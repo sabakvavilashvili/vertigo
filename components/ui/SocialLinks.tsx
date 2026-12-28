@@ -1,4 +1,6 @@
-import { site } from "@/content";
+"use client";
+
+import { useContent } from "@/components/providers/ContentProvider";
 
 function SocialIcon({ name }: { name: string }) {
   if (name === "Facebook") {
@@ -26,6 +28,7 @@ function SocialIcon({ name }: { name: string }) {
 }
 
 export function SocialLinks() {
+  const { copy: { site } } = useContent();
   return (
     <div className="social-icons">
       {site.social.map((link) => (

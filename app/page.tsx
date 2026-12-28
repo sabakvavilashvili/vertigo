@@ -8,10 +8,12 @@ import { ApproachSteps } from "@/components/sections/ApproachSteps";
 import { ContactIcon } from "@/components/ui/ContactIcon";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { aboutSection, contactSection, projectsSection, servicesSection, site, t } from "@/content";
+import { t } from "@/content";
+import { useContent } from "@/components/providers/ContentProvider";
 
 export default function HomePage() {
   const { lang } = useLanguage();
+  const { projects: projectsSection, services: servicesSection, copy: { about: aboutSection, contact: contactSection, site } } = useContent();
 
   return (
     <>
